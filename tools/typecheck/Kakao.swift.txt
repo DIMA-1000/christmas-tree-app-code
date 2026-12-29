@@ -1,0 +1,27 @@
+// Заглушка модуля Kakao 2.30.0 для tools/typecheck.sh: только то, что берёт App/Share/KakaoCard.swift (подписи — как в kakao-ios-sdk 2.30.0).
+// Собирается тремя модулями: KakaoSDKCommon, KakaoSDKTemplate, KakaoSDKShare (по строкам MODULE ниже)
+// MODULE KakaoSDKCommon
+public final class KakaoSDK { public static func initSDK(appKey: String, customScheme: String? = nil, loggingEnable: Bool = false) {} }
+// MODULE KakaoSDKTemplate
+import Foundation
+public protocol Templatable {}
+public struct Link { public init(webUrl: URL? = nil, mobileWebUrl: URL? = nil, androidExecutionParams: [String: String]? = nil, iosExecutionParams: [String: String]? = nil) {} }
+public struct Content { public init(title: String? = nil, imageUrl: URL? = nil, imageWidth: Int? = nil, imageHeight: Int? = nil, description: String? = nil, link: Link) {} }
+public struct Button { public init(title: String, link: Link) {} }
+public struct FeedTemplate: Templatable { public init(content: Content, buttonTitle: String? = nil, buttons: [Button]? = nil) {} }
+// MODULE KakaoSDKShare
+import UIKit
+import KakaoSDKTemplate
+public struct PickerExtras { public init(showSendToMe: Bool? = nil, groupId: Int64? = nil, type: String? = nil, limit: Int? = nil) {} }
+public struct ImageInfo { public let url: URL; public let width: Int; public let height: Int }
+public struct ImageInfos { public let original: ImageInfo }
+public struct ImageUploadResult { public let infos: ImageInfos }
+public struct SharingResult { public let url: URL }
+public class ShareApi {
+  public static let shared = ShareApi()
+  public static func isKakaoTalkSharingAvailable() -> Bool { false }
+  public func imageUpload(image: UIImage, secureResource: Bool = true, completion: @escaping (ImageUploadResult?, Error?) -> Void) {}
+  public func shareDefault(templatable: Templatable, serverCallbackArgs: [String: String]? = nil, pickerExtras: PickerExtras? = nil, completion: @escaping (SharingResult?, Error?) -> Void) {}
+  @available(*, deprecated, message: "use shareDefault with pickerExtras instead")
+  public func shareDefault(templatable: Templatable, shareType: Int? = nil, limit: Int? = nil, serverCallbackArgs: [String: String]? = nil, completion: @escaping (SharingResult?, Error?) -> Void) {}
+}

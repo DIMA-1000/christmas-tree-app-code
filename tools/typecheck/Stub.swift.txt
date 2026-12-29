@@ -1,0 +1,541 @@
+@_exported import Foundation
+@_exported import FoundationNetworking
+// ---------- CoreGraphics
+public typealias CFDictionary = NSDictionary
+public typealias CFString = String
+public typealias CFArray = NSArray
+public typealias CFURL = NSURL
+public typealias CFData = NSData
+public func CFDictRef() {}
+public typealias CFTimeInterval = Double
+public class CGImage: @unchecked Sendable { public var width: Int { 0 }; public var height: Int { 0 }; public var bytesPerRow: Int { 0 }; public func cropping(to: CGRect) -> CGImage? { nil } }
+public class CGColor {}
+public class CGColorSpace { public static let sRGB: String = ""; public init?(name: String) {} }
+public class CGPath {}
+public class CGMutablePath: CGPath { public override init() {}; public func move(to: CGPoint) {}; public func addLine(to: CGPoint) {}; public func addCurve(to: CGPoint, control1: CGPoint, control2: CGPoint) {}; public func addQuadCurve(to: CGPoint, control: CGPoint) {}; public func closeSubpath() {} }
+public class CGGradient { public init?(colorsSpace: CGColorSpace?, colors: CFArray, locations: UnsafePointer<CGFloat>?) {} }
+public struct CGGradientDrawingOptions: OptionSet { public var rawValue: Int; public init(rawValue: Int) { self.rawValue = rawValue } }
+public struct CGAffineTransform { public var a: CGFloat = 1, b: CGFloat = 0 }
+public enum CGBlendMode { case normal, screen, sourceAtop, plusLighter, destinationIn, destinationOut }
+public enum CGLineCap { case round, butt }
+public enum CGLineJoin { case round, miter }
+public enum CGInterpolationQuality { case high, low }
+public class CGContext {
+  public var ctm: CGAffineTransform { .init() }; public var interpolationQuality: CGInterpolationQuality = .high
+  public func setAlpha(_ a: CGFloat) {}; public func saveGState() {}; public func restoreGState() {}; public func translateBy(x: CGFloat, y: CGFloat) {}; public func scaleBy(x: CGFloat, y: CGFloat) {}; public func rotate(by: CGFloat) {}
+  public func draw(_ i: CGImage, in: CGRect) {}; public func setBlendMode(_ m: CGBlendMode) {}; public func setFillColor(_ c: CGColor) {}; public func setStrokeColor(_ c: CGColor) {}; public func setLineWidth(_ w: CGFloat) {}
+  public func setLineCap(_ c: CGLineCap) {}; public func setLineJoin(_ c: CGLineJoin) {}; public func fill(_ r: CGRect) {}; public func fillEllipse(in: CGRect) {}; public func addPath(_ p: CGPath) {}; public func strokePath() {}; public func fillPath() {}
+  public func move(to: CGPoint) {}; public func addLine(to: CGPoint) {}; public func setShadow(offset: CGSize, blur: CGFloat, color: CGColor?) {}
+  public func beginTransparencyLayer(in: CGRect, auxiliaryInfo: CFDictionary?) {}; public func endTransparencyLayer() {}
+  public func drawRadialGradient(_ g: CGGradient, startCenter: CGPoint, startRadius: CGFloat, endCenter: CGPoint, endRadius: CGFloat, options: CGGradientDrawingOptions) {}
+  public func drawLinearGradient(_ g: CGGradient, start: CGPoint, end: CGPoint, options: CGGradientDrawingOptions) {}
+}
+// ---------- ImageIO
+public class CGImageSource {}
+public let kCGImageSourceShouldCache = "a", kCGImageSourceCreateThumbnailFromImageAlways = "b", kCGImageSourceCreateThumbnailWithTransform = "c", kCGImageSourceShouldCacheImmediately = "d", kCGImageSourceThumbnailMaxPixelSize = "e", kCGImagePropertyExifDictionary = "f", kCGImagePropertyExifDateTimeOriginal = "g"
+public func CGImageSourceCreateWithURL(_ u: CFURL, _ o: CFDictionary?) -> CGImageSource? { nil }
+public func CGImageSourceCreateWithData(_ u: CFData, _ o: CFDictionary?) -> CGImageSource? { nil }
+public func CGImageSourceCreateThumbnailAtIndex(_ s: CGImageSource, _ i: Int, _ o: CFDictionary?) -> CGImage? { nil }
+public func CGImageSourceCopyPropertiesAtIndex(_ s: CGImageSource, _ i: Int, _ o: CFDictionary?) -> CFDictionary? { nil }
+// ---------- CoreImage
+public let kCIInputAngleKey = "", kCIInputSaturationKey = "", kCIInputBrightnessKey = ""
+public class CIImage { public init(cgImage: CGImage) {}; public func applyingFilter(_ n: String, parameters: [String: Any]) -> CIImage { self } }
+public struct CIContextOption: Hashable { public static let cacheIntermediates = CIContextOption(), useSoftwareRenderer = CIContextOption() }
+public class CIContext { public init(options: [CIContextOption: Any]?) {}; public func createCGImage(_ i: CIImage, from: CGRect) -> CGImage? { nil } }
+// ---------- UIKit
+public func autoreleasepool<T>(invoking body: () throws -> T) rethrows -> T { try body() }
+public class UIColor: @unchecked Sendable { public init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {}; public init(white: CGFloat, alpha: CGFloat) {}; public init(hue: CGFloat, saturation: CGFloat, brightness: CGFloat, alpha: CGFloat) {}
+  public static let black = UIColor(white: 0, alpha: 1), white = UIColor(white: 1, alpha: 1), systemPink = UIColor(white: 1, alpha: 1); public var cgColor: CGColor { CGColor() }; public func withAlphaComponent(_ a: CGFloat) -> UIColor { self }
+  public func getRed(_ r: UnsafeMutablePointer<CGFloat>?, green: UnsafeMutablePointer<CGFloat>?, blue: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?) -> Bool { true } }
+public class UIImage: NSObject, @unchecked Sendable { public init(cgImage: CGImage) {}; public init?(contentsOfFile: String) {}; public var cgImage: CGImage? { nil }; public var size: CGSize { .zero }; public var scale: CGFloat { 1 }
+  public func draw(in: CGRect) {}; public func draw(in: CGRect, blendMode: CGBlendMode, alpha: CGFloat) {}; public func jpegData(compressionQuality: CGFloat) -> Data? { nil }; public func pngData() -> Data? { nil } }
+public func UIGraphicsGetCurrentContext() -> CGContext? { nil }
+public func UIRectFill(_ r: CGRect) {}
+public class UIBezierPath { public init(roundedRect: CGRect, cornerRadius: CGFloat) {}; public func addClip() {} }
+public class UIGraphicsImageRendererFormat { public enum Range { case standard }; public init() {}; public var scale: CGFloat = 1; public var opaque = false; public var preferredRange: Range = .standard }
+public class UIGraphicsImageRendererContext { public var cgContext: CGContext { CGContext() } }
+public class UIGraphicsImageRenderer { public init(size: CGSize, format: UIGraphicsImageRendererFormat) {}; public func image(actions: (UIGraphicsImageRendererContext) -> Void) -> UIImage { fatalError() } }
+public class UIFontDescriptor { public enum D { case rounded }; public func withDesign(_ d: D) -> UIFontDescriptor? { nil } }
+public class UIFont { public enum Weight { case semibold, bold }; public var pointSize: CGFloat { 0 }; public static func systemFont(ofSize: CGFloat, weight: Weight) -> UIFont { fatalError() }; public init(descriptor: UIFontDescriptor, size: CGFloat) {}; public var fontDescriptor: UIFontDescriptor { UIFontDescriptor() }; public var lineHeight: CGFloat { 0 } }
+extension NSAttributedString.Key { public static let font = NSAttributedString.Key(rawValue: "f"), foregroundColor = NSAttributedString.Key(rawValue: "c") }
+extension NSString { public func size(withAttributes: [NSAttributedString.Key: Any]?) -> CGSize { .zero }; public func draw(at: CGPoint, withAttributes: [NSAttributedString.Key: Any]?) {} }
+@MainActor public class UIImpactFeedbackGenerator { public enum S { case light, soft, medium }; public init(style: S) {}; public func impactOccurred() {} }
+@MainActor public class UINotificationFeedbackGenerator { public enum T { case success }; public init() {}; public func notificationOccurred(_ t: T) {} }
+@MainActor public class UISelectionFeedbackGenerator { public init() {}; public func selectionChanged() {} }
+@MainActor public class UIViewController: NSObject { public var presentedViewController: UIViewController? { nil }; public var presentingViewController: UIViewController? { nil }; public var isBeingDismissed: Bool { false }; public func present(_ v: UIViewController, animated: Bool) {} }
+@MainActor public class UIActivity { public struct ActivityType { public static let assignToContact = ActivityType(), addToReadingList = ActivityType() } }
+@MainActor public class UIActivityViewController: UIViewController { public init(activityItems: [Any], applicationActivities: [UIActivity]?) {}; public var excludedActivityTypes: [UIActivity.ActivityType]?; public var completionWithItemsHandler: ((UIActivity.ActivityType?, Bool, [Any]?, Error?) -> Void)? }
+@MainActor public class UIWindow { public var isKeyWindow: Bool { true }; public var safeAreaInsets: UIEdgeInsets_ { UIEdgeInsets_() }; public var rootViewController: UIViewController? { nil } }
+@MainActor public class UIScene { public enum S { case foregroundActive }; public var activationState: S { .foregroundActive } }
+@MainActor public class UIWindowScene: UIScene { public var windows: [UIWindow] { [] } }
+@MainActor public class UIApplication { public static let shared = UIApplication(); public var connectedScenes: [UIScene] { [] }; public nonisolated static let didReceiveMemoryWarningNotification = Notification.Name("m"), openSettingsURLString = ""
+  public struct OpenExternalURLOptionsKey: Hashable, Sendable { public static let universalLinksOnly = Self() }
+  public func canOpenURL(_ u: URL) -> Bool { false }; public func open(_ u: URL, options: [OpenExternalURLOptionsKey: Any] = [:]) async -> Bool { false } }
+@MainActor public class UIScreen { public static let main = UIScreen(); public var bounds: CGRect { .zero }; public var maximumFramesPerSecond: Int { 60 } }
+@MainActor public class UIResponder { public nonisolated static let keyboardWillChangeFrameNotification = Notification.Name("k"), keyboardFrameEndUserInfoKey = "f" }
+public struct CAFrameRateRange { public init(minimum: Float, maximum: Float, preferred: Float?) {} }
+public class CADisplayLink { public init(target: Any, selector: Selector) {}; public var targetTimestamp: Double { 0 }; public var preferredFrameRateRange = CAFrameRateRange(minimum: 0, maximum: 0, preferred: 0); public func add(to: RunLoop, forMode: RunLoop.Mode) {}; public func invalidate() {} }
+public struct Selector { public init(_ s: String) {} }
+public func CACurrentMediaTime() -> Double { 0 }
+// ---------- Photos, уведомления
+public enum PHAuthorizationStatus { case authorized, limited, denied }
+public enum PHAccessLevel { case addOnly }
+public class PHPhotoLibrary { public static func requestAuthorization(for: PHAccessLevel) async -> PHAuthorizationStatus { .denied }; public static func shared() -> PHPhotoLibrary { PHPhotoLibrary() }; public func performChanges(_ f: @escaping @Sendable () -> Void) async throws {} }
+public enum PHAssetResourceType { case photo }
+public class PHObjectPlaceholder { public var localIdentifier = "" }
+public class PHAssetCreationRequest { public var placeholderForCreatedAsset: PHObjectPlaceholder? { nil }; public static func forAsset() -> PHAssetCreationRequest { PHAssetCreationRequest() }; public func addResource(with: PHAssetResourceType, data: Data, options: Int?) {} }
+public struct UNAuthorizationOptions: OptionSet, Sendable { public var rawValue: Int; public init(rawValue: Int) { self.rawValue = rawValue }; public static let alert = Self(rawValue: 1), sound = Self(rawValue: 2) }
+public class UNNotificationSound { public static let `default` = UNNotificationSound() }
+public class UNMutableNotificationContent { public init() {}; public var title = "", body = ""; public var sound: UNNotificationSound? }
+public class UNTimeIntervalNotificationTrigger { public init(timeInterval: Double, repeats: Bool) {} }
+public class UNNotificationRequest { public init(identifier: String, content: UNMutableNotificationContent, trigger: UNTimeIntervalNotificationTrigger?) {} }
+public class UNUserNotificationCenter { public static func current() -> UNUserNotificationCenter { .init() }; public func removePendingNotificationRequests(withIdentifiers: [String]) {}; public func requestAuthorization(options: UNAuthorizationOptions) async throws -> Bool { false }; public func add(_ r: UNNotificationRequest) async throws {} }
+// ---------- Combine
+public class ObservableObjectPublisher { public init() {}; public func send() {} }
+public protocol ObservableObject: AnyObject {}
+@propertyWrapper public struct Published<V> { public init(wrappedValue: V) { wrappedValue_ = wrappedValue }; var wrappedValue_: V
+  @available(*, unavailable) public var wrappedValue: V { get { fatalError() } set {} }
+  public static subscript<O: ObservableObject>(_enclosingInstance o: O, wrapped w: ReferenceWritableKeyPath<O, V>, storage s: ReferenceWritableKeyPath<O, Published<V>>) -> V { get { o[keyPath: s].wrappedValue_ } set { o[keyPath: s].wrappedValue_ = newValue } } }
+public final class PassthroughSubject<Output, Failure: Error>: Publisher { public init() {}; public func send(_ v: Output) {} }
+public protocol Publisher<Output> { associatedtype Output }
+public struct TimerPub: Publisher { public typealias Output = Date; public func autoconnect() -> TimerPub { self } }
+extension Timer { public static func publish(every: Double, on: RunLoop, in: RunLoop.Mode) -> TimerPub { .init() } }
+public struct NotePub: Publisher { public typealias Output = Notification }
+extension NotificationCenter { public func publisher(for: Notification.Name) -> NotePub { .init() } }
+// ---------- SwiftUI
+@MainActor @preconcurrency public protocol View { associatedtype Body: View; @ViewBuilder @MainActor @preconcurrency var body: Body { get } }
+extension Never: View { public var body: Never { fatalError() } }
+public struct V_: View { public init() {}; public var body: Never { fatalError() } }
+public struct AnyView: View { public init<V: View>(_ v: V) {}; public var body: Never { fatalError() } }   // проверяющий r6
+public protocol Prim: View where Body == Never {}
+extension Prim { public var body: Never { fatalError() } }
+public struct EmptyView: Prim { public init() {} }
+public struct Tuple<T>: Prim { }
+public struct Cond<A: View, B: View>: Prim { }
+extension Optional: View where Wrapped: View { public var body: Never { fatalError() } }
+@resultBuilder public enum ViewBuilder {
+  public static func buildExpression<C: View>(_ c: C) -> C { c }
+  public static func buildBlock() -> EmptyView { EmptyView() }
+  public static func buildBlock<C: View>(_ c: C) -> C { c }
+  public static func buildBlock<each C: View>(_ c: repeat each C) -> Tuple<(repeat each C)> { .init() }
+  public static func buildIf<C: View>(_ c: C?) -> C? { c }
+  public static func buildEither<A: View, B: View>(first: A) -> Cond<A, B> { .init() }
+  public static func buildEither<A: View, B: View>(second: B) -> Cond<A, B> { .init() } }
+public protocol DynamicProperty {}
+@propertyWrapper public struct State<V>: DynamicProperty { public init(wrappedValue: V) {}; public init(initialValue: V) {}; public var wrappedValue: V { get { fatalError() } nonmutating set {} }; public var projectedValue: Binding<V> { fatalError() } }
+extension State where V: ExpressibleByNilLiteral { public init() {} }
+@propertyWrapper @dynamicMemberLookup public struct Binding<V> { public init(get: @escaping () -> V, set: @escaping (V) -> Void) {}; public var wrappedValue: V { get { fatalError() } nonmutating set {} }; public var projectedValue: Binding<V> { self }; public static func constant(_ v: V) -> Binding<V> { fatalError() }; public subscript<S>(dynamicMember k: WritableKeyPath<V, S>) -> Binding<S> { fatalError() } }
+@MainActor @preconcurrency @propertyWrapper public struct StateObject<O: ObservableObject>: DynamicProperty { public nonisolated init(wrappedValue: @autoclosure @escaping () -> O) {}; public var wrappedValue: O { fatalError() }; public var projectedValue: ObservedObject<O>.Wrapper { fatalError() } }
+@MainActor @preconcurrency @propertyWrapper public struct ObservedObject<O: ObservableObject>: DynamicProperty { @dynamicMemberLookup public struct Wrapper { public subscript<S>(dynamicMember k: ReferenceWritableKeyPath<O, S>) -> Binding<S> { fatalError() } }; public init(wrappedValue: O) {}; public var wrappedValue: O { get { fatalError() } set {} }; public var projectedValue: Wrapper { fatalError() } }
+@propertyWrapper public struct GestureState<V>: DynamicProperty { public init(wrappedValue: V) {}; public var wrappedValue: V { fatalError() }; public var projectedValue: GestureState<V> { self } }
+@propertyWrapper public struct AppStorage<V>: DynamicProperty { public init() {}; public var wrappedValue: V { get { fatalError() } nonmutating set {} }; public var projectedValue: Binding<V> { fatalError() } }
+extension AppStorage where V == Bool { public init(wrappedValue: V, _ k: String) {} }
+extension AppStorage where V == Int { public init(wrappedValue: V, _ k: String) {} }
+extension AppStorage where V == Double { public init(wrappedValue: V, _ k: String) {} }
+@propertyWrapper public struct FocusState<V: Hashable>: DynamicProperty { public init() where V == Bool {}; public var wrappedValue: V { get { fatalError() } nonmutating set {} }; public var projectedValue: Binding<V> { fatalError() } }
+public enum ScenePhase { case active, inactive, background }
+public enum LayoutDirection { case leftToRight, rightToLeft }
+public enum ColorScheme { case light, dark }
+public enum DynamicTypeSize: Int, Comparable, Sendable, CaseIterable { case xSmall, small, medium, large, xLarge, xxLarge, xxxLarge, accessibility1, accessibility2, accessibility3, accessibility4, accessibility5; public var isAccessibilitySize: Bool { self >= .accessibility1 }; public static func < (a: DynamicTypeSize, b: DynamicTypeSize) -> Bool { a.rawValue < b.rawValue } }
+public struct OpenURLAction { public func callAsFunction(_ u: URL) {}; public func callAsFunction(_ u: URL, completion: @escaping (Bool) -> Void) {} }
+public struct DismissAction { public func callAsFunction() {} }
+public struct EnvironmentValues { public var scenePhase: ScenePhase { .active }; public var displayScale: CGFloat = 1; public var accessibilityReduceMotion: Bool { false }; public var dynamicTypeSize: DynamicTypeSize = .large; public var openURL: OpenURLAction = .init(); public var layoutDirection: LayoutDirection = .leftToRight; public var colorScheme: ColorScheme = .light; public var calendar = Calendar.current; public var locale = Locale.current }
+@propertyWrapper public struct Environment<V>: DynamicProperty { public init(_ k: KeyPath<EnvironmentValues, V>) {}; public var wrappedValue: V { fatalError() } }
+public struct UnitPoint: Sendable { public init(x: CGFloat, y: CGFloat) {}; public static let top = UnitPoint(x: 0, y: 0), bottom = top, center = top, leading = top, trailing = top }
+public struct Angle: Sendable { public static func degrees(_ d: Double) -> Angle { .init() }; public static func radians(_ d: Double) -> Angle { .init() }; public var radians: Double { 0 } }
+public enum Edge: CaseIterable { case top, bottom, leading, trailing; public struct Set: OptionSet, Sendable { public var rawValue: Int; public init(rawValue: Int) { self.rawValue = rawValue }; public static let top = Set(rawValue: 1), bottom = Set(rawValue: 2), leading = Set(rawValue: 4), trailing = Set(rawValue: 8), horizontal = Set(rawValue: 12), vertical = Set(rawValue: 3), all = Set(rawValue: 15) } }
+public struct EdgeInsets: Sendable { public var top: CGFloat = 0, leading: CGFloat = 0, bottom: CGFloat = 0, trailing: CGFloat = 0; public init() {} }
+public enum HorizontalAlignment { case leading, center, trailing }
+public enum VerticalAlignment { case top, center, bottom }
+public enum TextAlignment { case leading, center, trailing }
+public struct Alignment: Sendable { public static let topLeading = Alignment(), top = Alignment(), topTrailing = Alignment(), leading = Alignment(), center = Alignment(), trailing = Alignment(), bottomLeading = Alignment(), bottom = Alignment(), bottomTrailing = Alignment() }
+public struct Axis { public struct Set: OptionSet, Sendable { public var rawValue: Int; public init(rawValue: Int) { self.rawValue = rawValue }; public static let horizontal = Set(rawValue: 1), vertical = Set(rawValue: 2) } }
+// стили
+public protocol ShapeStyle: Sendable {}
+public struct Color: ShapeStyle, Prim, Hashable { public enum Space { case sRGB }; public nonisolated init(red: Double, green: Double, blue: Double, opacity: Double = 1) {}; public nonisolated init(_ s: Space, red: Double, green: Double, blue: Double, opacity: Double = 1) {}; public nonisolated init(white: Double, opacity: Double = 1) {}; public nonisolated init(uiColor: UIColor) {}; public nonisolated func opacity(_ o: Double) -> Color { self }
+  public nonisolated static let white = Color(white: 1), black = Color(white: 0), clear = Color(white: 0) }
+extension ShapeStyle where Self == Color { public static var white: Color { .init(white: 1) }; public static var black: Color { .init(white: 1) }; public static var clear: Color { .init(white: 1) }; public static var primary: Color { .init(white: 1) } }
+public struct Material: ShapeStyle {}
+extension ShapeStyle where Self == Material { public static var ultraThinMaterial: Material { .init() }; public static var regularMaterial: Material { .init() } }
+public struct AnyShapeStyle: ShapeStyle { public init<S: ShapeStyle>(_ s: S) {} }
+public struct Gradient: Sendable { public struct Stop: Sendable { public init(color: Color, location: CGFloat) {} } }
+public struct LinearGradient: ShapeStyle, Prim { public nonisolated init(colors: [Color], startPoint: UnitPoint, endPoint: UnitPoint) {} }
+public struct RadialGradient: ShapeStyle, Prim { public nonisolated init(colors: [Color], center: UnitPoint, startRadius: CGFloat, endRadius: CGFloat) {} }
+public struct AngularGradient: ShapeStyle, Prim { public nonisolated init(colors: [Color], center: UnitPoint) {} }
+public struct StrokeStyle: Sendable { public init(lineWidth: CGFloat = 1, lineCap: CGLineCap = .butt, lineJoin: CGLineJoin = .miter, miterLimit: CGFloat = 10, dash: [CGFloat] = [], dashPhase: CGFloat = 0) {} }
+public enum RoundedCornerStyle: Sendable { case continuous, circular }
+public protocol Shape: View, Sendable {}
+public protocol InsettableShape: Shape {}
+public struct Circle: InsettableShape, Prim { public nonisolated init() {} }
+public struct Capsule: InsettableShape, Prim { public nonisolated init() {} }
+public struct Ellipse: InsettableShape, Prim { public nonisolated init() {} }
+public struct Rectangle: InsettableShape, Prim { public nonisolated init() {} }
+public struct RoundedRectangle: InsettableShape, Prim { public nonisolated init(cornerRadius: CGFloat, style: RoundedCornerStyle = .continuous) {} }
+public struct UnevenRoundedRectangle: InsettableShape, Prim { public nonisolated init(topLeadingRadius: CGFloat = 0, bottomLeadingRadius: CGFloat = 0, bottomTrailingRadius: CGFloat = 0, topTrailingRadius: CGFloat = 0, style: RoundedCornerStyle = .continuous) {} }
+public struct Trimmed: Shape, Prim {}
+public struct ShapeView: Shape, Prim {}
+extension Shape { public func fill<S: ShapeStyle>(_ s: S) -> some View { V_() }; public func stroke<S: ShapeStyle>(_ s: S, lineWidth: CGFloat = 1) -> some View { V_() }; public func stroke<S: ShapeStyle>(_ s: S, style: StrokeStyle) -> some View { V_() }; public func trim(from: CGFloat = 0, to: CGFloat = 1) -> some Shape { Trimmed() } }
+extension InsettableShape { public func strokeBorder<S: ShapeStyle>(_ s: S, lineWidth: CGFloat = 1) -> some View { V_() }; public func strokeBorder<S: ShapeStyle>(_ s: S, style: StrokeStyle) -> some View { V_() } }
+// анимация
+public struct Animation: Sendable, Equatable { public static func easeOut(duration: Double) -> Animation { .init() }; public static func linear(duration: Double) -> Animation { .init() }; public static func easeIn(duration: Double) -> Animation { .init() }; public static func easeInOut(duration: Double) -> Animation { .init() }; public static func spring(response: Double = 0.5, dampingFraction: Double = 0.8, blendDuration: Double = 0) -> Animation { .init() }; public static func interpolatingSpring(mass: Double = 1, stiffness: Double, damping: Double, initialVelocity: Double = 0) -> Animation { .init() }; public static let `default` = Animation(); public func delay(_ d: Double) -> Animation { self }; public func repeatForever(autoreverses: Bool = true) -> Animation { self } }
+public enum AnimationCompletionCriteria { case logicallyComplete, removed }
+@discardableResult public func withAnimation<R>(_ a: Animation? = .default, completionCriteria: AnimationCompletionCriteria = .logicallyComplete, _ b: () throws -> R, completion: @escaping () -> Void) rethrows -> R { try b() }
+@discardableResult public func withAnimation<R>(_ a: Animation? = .default, _ b: () throws -> R) rethrows -> R { try b() }
+public struct AnyTransition { public static let opacity = AnyTransition(); public static let scale = AnyTransition(); public static func scale(scale: CGFloat, anchor: UnitPoint = .center) -> AnyTransition { .init() }; public static func move(edge: Edge) -> AnyTransition { .init() }; public static func asymmetric(insertion: AnyTransition, removal: AnyTransition) -> AnyTransition { .init() }; public func combined(with: AnyTransition) -> AnyTransition { self } }
+// виды
+public struct Font: Sendable, Hashable { public enum Weight: Sendable { case light, regular, medium, semibold, bold, heavy, black }; public enum Design: Sendable { case `default`, rounded, monospaced }; public static func system(size: CGFloat, weight: Weight? = nil, design: Design? = nil) -> Font { .init() }; public static let title3 = Font(), headline = Font(), subheadline = Font(), footnote = Font(), caption = Font(), caption2 = Font(); public func weight(_ w: Weight) -> Font { self } }
+public struct Text: Prim { public init<S: StringProtocol>(_ s: S) {}; public func font(_ f: Font?) -> Text { self }; public func foregroundStyle<S: ShapeStyle>(_ s: S) -> Text { self } }
+public enum ContentMode { case fit, fill }
+public struct Image: Prim { public enum Interp { case high }; public enum Resizing { case stretch }; public init(uiImage: UIImage) {}; public init(systemName: String) {}; public func resizable(capInsets: EdgeInsets = .init(), resizingMode: Resizing = .stretch) -> Image { self }; public func interpolation(_ i: Interp) -> Image { self } }
+public struct ZStack<C: View>: Prim { public init(alignment: Alignment = .center, @ViewBuilder content: () -> C) {} }
+public struct HStack<C: View>: Prim { public init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> C) {} }
+public struct VStack<C: View>: Prim { public init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> C) {} }
+public struct LazyVStack<C: View>: Prim { public init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> C) {} }
+public struct GridItem: Sendable { public enum Size: Sendable { case fixed(CGFloat), flexible(minimum: CGFloat = 10, maximum: CGFloat = .infinity) }; public init(_ s: Size = .flexible(), spacing: CGFloat? = nil, alignment: Alignment? = nil) {} }
+public struct LazyVGrid<C: View>: Prim { public init(columns: [GridItem], alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> C) {} }
+public struct Group<C: View>: Prim { public init(@ViewBuilder content: () -> C) {} }
+public struct Spacer: Prim { public nonisolated init(minLength: CGFloat? = nil) {} }
+public struct ScrollView<C: View>: Prim { public init(_ a: Axis.Set = .vertical, showsIndicators: Bool = true, @ViewBuilder content: () -> C) {} }
+public struct ScrollViewProxy { public func scrollTo<I: Hashable>(_ i: I, anchor: UnitPoint? = nil) {} }
+public struct ScrollViewReader<C: View>: Prim { public init(@ViewBuilder content: @escaping (ScrollViewProxy) -> C) {} }
+public struct GeometryProxy { public var size: CGSize { .zero }; public var safeAreaInsets: EdgeInsets { .init() }; public func frame(in c: CoordinateSpace) -> CGRect { .zero } }
+public struct GeometryReader<C: View>: Prim { public init(@ViewBuilder content: @escaping (GeometryProxy) -> C) {} }
+public struct ViewThatFits<C: View>: Prim { public init(in: Axis.Set = [.horizontal, .vertical], @ViewBuilder content: () -> C) {} }
+public struct ForEach<D: RandomAccessCollection, I: Hashable, C: View>: Prim { public init(_ d: D, id: KeyPath<D.Element, I>, @ViewBuilder content: @escaping (D.Element) -> C) {} }
+extension ForEach where D.Element: Identifiable, I == D.Element.ID { public init(_ d: D, @ViewBuilder content: @escaping (D.Element) -> C) {} }
+extension ForEach where D == Range<Int>, I == Int { public init(_ d: Range<Int>, @ViewBuilder content: @escaping (Int) -> C) {} }
+public struct ButtonRole { public static let cancel = ButtonRole(), destructive = ButtonRole() }
+public struct Button<L: View>: Prim { public init(action: @escaping @MainActor () -> Void, @ViewBuilder label: () -> L) {} }
+extension Button where L == Text { public init<S: StringProtocol>(_ t: S, role: ButtonRole?, action: @escaping @MainActor () -> Void) {}; public init<S: StringProtocol>(_ t: S, action: @escaping @MainActor () -> Void) {} }
+public struct TextField: Prim { public init<S: StringProtocol>(_ t: S, text: Binding<String>) {} }
+public struct ProgressView: Prim { public init() {} }
+public struct DatePickerComponents: OptionSet, Sendable { public var rawValue: Int; public init(rawValue: Int) { self.rawValue = rawValue }; public static let date = Self(rawValue: 1) }
+public struct DatePicker: Prim { public init<S: StringProtocol>(_ t: S, selection: Binding<Date>, in: PartialRangeThrough<Date>, displayedComponents: DatePickerComponents) {} }
+public struct CompactDP { }
+public struct TabView<S: Hashable, C: View>: Prim { public init(selection: Binding<S>?, @ViewBuilder content: () -> C) {} }
+public struct PageTV { public enum M { case never }; public static func page(indexDisplayMode: M) -> PageTV { .init() } }
+public struct GraphicsContext { public func withCGContext(content: (CGContext) throws -> Void) rethrows {} }
+public struct Canvas: Prim { public init(renderer: @escaping (inout GraphicsContext, CGSize) -> Void) {} }
+public protocol TimelineSchedule {}
+public struct PeriodicS: TimelineSchedule {}
+public struct AnimS: TimelineSchedule {}
+extension TimelineSchedule where Self == AnimS { public static func animation(minimumInterval: Double? = nil, paused: Bool = false) -> AnimS { .init() } }
+extension TimelineSchedule where Self == PeriodicS { public static func periodic(from: Date, by: Double) -> PeriodicS { .init() } }
+public struct TLC { public var date: Date }
+public struct TimelineView<S: TimelineSchedule, C: View>: Prim { public init(_ s: S, @ViewBuilder content: @escaping (TLC) -> C) {} }
+public struct EquatableView<C: View & Equatable>: Prim {}
+extension View where Self: Equatable { public func equatable() -> EquatableView<Self> { .init() } }
+@MainActor public class ImageRenderer<C: View> { public enum Mode { case nonLinear }; public init(content: C) {}; public var scale: CGFloat = 1; public var isOpaque = false; public var colorMode: Mode = .nonLinear; public var uiImage: UIImage? { nil } }
+// кнопки
+@MainActor @preconcurrency public protocol ButtonStyle { associatedtype Body: View; @ViewBuilder func makeBody(configuration: Configuration) -> Body; typealias Configuration = ButtonStyleConfiguration }
+public struct ButtonStyleConfiguration { public struct Label: Prim {}; public var label: Label { .init() }; public var isPressed: Bool { false } }
+public struct PlainButtonStyle: ButtonStyle { public init() {}; public func makeBody(configuration: Configuration) -> some View { V_() } }
+extension ButtonStyle where Self == PlainButtonStyle { public static var plain: PlainButtonStyle { .init() } }
+// жесты
+@MainActor @preconcurrency public protocol Gesture { associatedtype Value }
+public struct G_<V>: Gesture { public typealias Value = V }
+public enum CoordinateSpace { case local, global, named(String) }
+public struct NamedCoordinateSpace { public static func named(_ s: String) -> NamedCoordinateSpace { .init() } }
+public struct DragGesture: Gesture { public struct Value: Equatable, Sendable { public var location: CGPoint, startLocation: CGPoint, translation: CGSize, velocity: CGSize, predictedEndTranslation: CGSize }; public nonisolated init(minimumDistance: CGFloat = 10, coordinateSpace: CoordinateSpace = .local) {} }
+public struct MagnifyGesture: Gesture { public struct Value: Equatable, Sendable { public var magnification: CGFloat }; public nonisolated init() {} }
+public struct RotateGesture: Gesture { public struct Value: Equatable, Sendable { public static func == (a: Value, b: Value) -> Bool { true }; public var rotation: Angle }; public nonisolated init() {} }
+public struct Transaction { public init() {} }
+extension Gesture { public func updating<S>(_ s: GestureState<S>, body: @escaping (Value, inout S, inout Transaction) -> Void) -> G_<Value> { .init() }; public func onEnded(_ f: @escaping (Value) -> Void) -> G_<Value> { .init() }; public func simultaneously<O: Gesture>(with: O) -> G_<(Value?, O.Value?)> { .init() } }
+extension Gesture where Value: Equatable { public func onChanged(_ f: @escaping (Value) -> Void) -> G_<Value> { .init() } }
+// модификаторы
+public struct PresentationDetent: Hashable, Sendable { public static let large = PresentationDetent(), medium = PresentationDetent(); public static func height(_ h: CGFloat) -> PresentationDetent { .init() }; public static func fraction(_ h: CGFloat) -> PresentationDetent { .init() } }
+public enum Visibility { case visible, hidden, automatic }
+public struct ScrollIndicatorVisibility { public static let hidden = Self(), visible = Self() }
+public struct AccessibilityTraits: OptionSet, Sendable { public var rawValue: Int; public init(rawValue: Int) { self.rawValue = rawValue }; public static let isButton = Self(rawValue: 1), isSelected = Self(rawValue: 2), isHeader = Self(rawValue: 4), isModal = Self(rawValue: 8) }
+public enum AccessibilityChildBehavior { case ignore, contain, combine }
+public enum AccessibilityActionKind { case `default`, escape }
+public enum AccessibilityAdjustmentDirection { case increment, decrement }
+public enum BlendMode { case plusLighter, destinationOut }
+public enum UIKeyboardType { case numberPad }
+public enum ControlSize { case large }
+public struct SafeAreaRegions: OptionSet, Sendable { public var rawValue: Int; public init(rawValue: Int) { self.rawValue = rawValue }; public static let all = Self(rawValue: 3), keyboard = Self(rawValue: 1) }
+public enum ButtonRepeatBehavior { case enabled }
+public struct DPStyle { public static let compact = DPStyle() }
+extension View {
+  public func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View { V_() }
+  public func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil, minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil, alignment: Alignment = .center) -> some View { V_() }
+  public func padding(_ e: Edge.Set = .all, _ l: CGFloat? = nil) -> some View { V_() }
+  public func padding(_ l: CGFloat) -> some View { V_() }
+  public func position(_ p: CGPoint) -> some View { V_() }
+  public func position(x: CGFloat = 0, y: CGFloat = 0) -> some View { V_() }
+  public func offset(x: CGFloat = 0, y: CGFloat = 0) -> some View { V_() }
+  public func opacity(_ o: Double) -> some View { V_() }
+  public func scaleEffect(_ s: CGFloat, anchor: UnitPoint = .center) -> some View { V_() }
+  public func rotationEffect(_ a: Angle, anchor: UnitPoint = .center) -> some View { V_() }
+  public func clipShape<S: Shape>(_ s: S) -> some View { V_() }
+  public func clipped() -> some View { V_() }
+  public func compositingGroup() -> some View { V_() }
+  public func contentShape<S: Shape>(_ s: S) -> some View { V_() }
+  public func mask<M: View>(_ m: M) -> some View { V_() }
+  public func mask<M: View>(alignment: Alignment = .center, @ViewBuilder _ m: () -> M) -> some View { V_() }
+  public func shadow(color: Color = .black, radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0) -> some View { V_() }
+  public func blendMode(_ b: BlendMode) -> some View { V_() }
+  public func zIndex(_ z: Double) -> some View { V_() }
+  public func id<I: Hashable>(_ i: I) -> some View { V_() }
+  public func tag<I: Hashable>(_ i: I) -> some View { V_() }
+  public func transition(_ t: AnyTransition) -> some View { V_() }
+  public func animation<E: Equatable>(_ a: Animation?, value: E) -> some View { V_() }
+  public func fixedSize() -> some View { V_() }
+  public func fixedSize(horizontal: Bool, vertical: Bool) -> some View { V_() }
+  public func aspectRatio(_ r: CGFloat? = nil, contentMode: ContentMode) -> some View { V_() }
+  public func scaledToFit() -> some View { V_() }
+  public func font(_ f: Font?) -> some View { V_() }
+  public func lineLimit(_ n: Int?) -> some View { V_() }
+  public func minimumScaleFactor(_ n: CGFloat) -> some View { V_() }
+  public func multilineTextAlignment(_ a: TextAlignment) -> some View { V_() }
+  public func foregroundStyle<S: ShapeStyle>(_ s: S) -> some View { V_() }
+  public func tint<S: ShapeStyle>(_ s: S?) -> some View { V_() }
+  public func controlSize(_ c: ControlSize) -> some View { V_() }
+  public func overlay<C: View>(alignment: Alignment = .center, @ViewBuilder content: () -> C) -> some View { V_() }
+  public func overlay<C: View>(_ c: C, alignment: Alignment = .center) -> some View { V_() }
+  public func background<C: View>(alignment: Alignment = .center, @ViewBuilder content: () -> C) -> some View { V_() }
+  @_disfavoredOverload public func background<C: View>(_ c: C, alignment: Alignment = .center) -> some View { V_() }
+  public func background<S: ShapeStyle>(_ s: S, ignoresSafeAreaEdges: Edge.Set = .all) -> some View { V_() }
+  public func background<S: ShapeStyle, T: Shape>(_ s: S, in: T) -> some View { V_() }
+  public func ignoresSafeArea(_ r: SafeAreaRegions = .all, edges: Edge.Set = .all) -> some View { V_() }
+  public func allowsHitTesting(_ b: Bool) -> some View { V_() }
+  public func disabled(_ b: Bool) -> some View { V_() }
+  public func buttonStyle<S: ButtonStyle>(_ s: S) -> some View { V_() }
+  public func buttonRepeatBehavior(_ s: ButtonRepeatBehavior) -> some View { V_() }
+  public func gesture<G: Gesture>(_ g: G) -> some View { V_() }
+  public func simultaneousGesture<G: Gesture>(_ g: G) -> some View { V_() }
+  public func onTapGesture(count: Int = 1, perform: @escaping () -> Void) -> some View { V_() }
+  public func onLongPressGesture(minimumDuration: Double = 0.5, maximumDistance: CGFloat = 10, perform: @escaping () -> Void, onPressingChanged: ((Bool) -> Void)? = nil) -> some View { V_() }
+  public func onAppear(perform: (() -> Void)? = nil) -> some View { V_() }
+  public func onDisappear(perform: (() -> Void)? = nil) -> some View { V_() }
+  public func onChange<E: Equatable>(of: E, initial: Bool = false, _ f: @escaping (E, E) -> Void) -> some View { V_() }
+  public func onReceive<P: Publisher>(_ p: P, perform: @escaping (P.Output) -> Void) -> some View { V_() }
+  public func task(priority: TaskPriority = .userInitiated, _ f: @escaping @Sendable @MainActor () async -> Void) -> some View { V_() }
+  public func task<E: Equatable>(id: E, priority: TaskPriority = .userInitiated, _ f: @escaping @Sendable @MainActor () async -> Void) -> some View { V_() }
+  public func environment<V>(_ k: WritableKeyPath<EnvironmentValues, V>, _ v: V) -> some View { V_() }
+  public func coordinateSpace(_ n: NamedCoordinateSpace) -> some View { V_() }
+  public func sheet<I: Identifiable, C: View>(item: Binding<I?>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping (I) -> C) -> some View { V_() }
+  public func fullScreenCover<C: View>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> C) -> some View { V_() }
+  public func sheet<C: View>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> C) -> some View { V_() }
+  public func fullScreenCover<I: Identifiable, C: View>(item: Binding<I?>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping (I) -> C) -> some View { V_() }
+  public func alert<S: StringProtocol, A: View>(_ t: S, isPresented: Binding<Bool>, @ViewBuilder actions: () -> A) -> some View { V_() }
+  public func alert<S: StringProtocol, A: View, M: View>(_ t: S, isPresented: Binding<Bool>, @ViewBuilder actions: () -> A, @ViewBuilder message: () -> M) -> some View { V_() }
+  public func confirmationDialog<S: StringProtocol, A: View>(_ t: S, isPresented: Binding<Bool>, titleVisibility: Visibility = .automatic, @ViewBuilder actions: () -> A) -> some View { V_() }
+  public func presentationDetents(_ d: Set<PresentationDetent>) -> some View { V_() }
+  public func presentationDetents(_ d: Set<PresentationDetent>, selection: Binding<PresentationDetent>) -> some View { V_() }
+  public func presentationDragIndicator(_ v: Visibility) -> some View { V_() }
+  public func presentationBackground<S: ShapeStyle>(_ s: S) -> some View { V_() }
+  public func preferredColorScheme(_ s: ColorScheme?) -> some View { V_() }
+  public func statusBarHidden(_ hidden: Bool = true) -> some View { V_() }
+  public func dynamicTypeSize<T: RangeExpression>(_ r: T) -> some View where T.Bound == DynamicTypeSize { V_() }
+  public func presentationBackground<V: View>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View { self }
+  public func presentationCornerRadius(_ r: CGFloat?) -> some View { V_() }
+  public func scrollBounceBehavior(_ b: ScrollBounceBehavior, axes: Axis.Set = .vertical) -> some View { V_() }
+  public func scrollIndicators(_ v: ScrollIndicatorVisibility) -> some View { V_() }
+  public func tabViewStyle(_ p: PageTV) -> some View { V_() }
+  public func labelsHidden() -> some View { V_() }
+  public func datePickerStyle(_ s: DPStyle) -> some View { V_() }
+  public func keyboardType(_ k: UIKeyboardType) -> some View { V_() }
+  public func focused(_ b: Binding<Bool>) -> some View { V_() }
+  public func accessibilityLabel<S: StringProtocol>(_ s: S) -> some View { V_() }
+  public func accessibilityValue<S: StringProtocol>(_ s: S) -> some View { V_() }
+  public func accessibilityIdentifier(_ s: String) -> some View { V_() }
+  public func accessibilityHidden(_ b: Bool) -> some View { V_() }
+  public func accessibilityAddTraits(_ t: AccessibilityTraits) -> some View { V_() }
+  public func accessibilityElement(children: AccessibilityChildBehavior = .ignore) -> some View { V_() }
+  public func accessibilityAction(_ k: AccessibilityActionKind = .default, _ f: @escaping () -> Void) -> some View { V_() }
+  public func accessibilityAction<S: StringProtocol>(named: S, _ f: @escaping () -> Void) -> some View { V_() }
+  public func accessibilityAdjustableAction(_ f: @escaping (AccessibilityAdjustmentDirection) -> Void) -> some View { V_() }
+  public func photosPicker(isPresented: Binding<Bool>, selection: Binding<PhotosPickerItem?>, matching: PHPickerFilter?) -> some View { V_() }
+}
+public struct PHPickerFilter { public static let images = PHPickerFilter() }
+public struct PhotosPickerItem: Equatable, Hashable, Sendable { public func loadTransferable<T>(type: T.Type) async throws -> T? { nil } }
+// приложение
+@MainActor @preconcurrency public protocol Scene { associatedtype Body }
+public struct WindowGroup<C: View>: Scene { public typealias Body = Never; public init(@ViewBuilder content: () -> C) {} }
+@MainActor @preconcurrency public protocol App { associatedtype Body: Scene; var body: Body { get }; init() }
+extension App { public static func main() {} }
+extension ProcessInfo { public var isLowPowerModeEnabled: Bool { false } }
+// ---------- наклон игрушек (App/Scene/Tilt.swift): CoreMotion, нагрев, энергосбережение, «Уменьшить движение»
+extension ProcessInfo { public enum ThermalState: Int, Sendable { case nominal, fair, serious, critical }; public var thermalState: ThermalState { .nominal }; public static let thermalStateDidChangeNotification = Notification.Name("th") }
+extension Notification.Name { public static let NSProcessInfoPowerStateDidChange = Notification.Name("pw") }
+@MainActor public enum UIAccessibility { public static var isReduceMotionEnabled: Bool { false }; public nonisolated static let reduceMotionStatusDidChangeNotification = Notification.Name("rm") }
+extension UIApplication { public nonisolated static let willEnterForegroundNotification = Notification.Name("f") }
+public struct CMAcceleration { public var x = 0.0, y = 0.0, z = 0.0 }
+public class CMDeviceMotion: NSObject { public var gravity: CMAcceleration { .init() }; public var userAcceleration: CMAcceleration { .init() } }
+public typealias CMDeviceMotionHandler = (CMDeviceMotion?, Error?) -> Void
+public class CMMotionManager: NSObject { public override init() {}; public var deviceMotionUpdateInterval: Double = 0.01; public var isDeviceMotionAvailable: Bool { false }; public func startDeviceMotionUpdates(to: OperationQueue, withHandler: @escaping CMDeviceMotionHandler) {}; public func stopDeviceMotionUpdates() {} }
+extension View { public func tint(_ c: Color?) -> some View { V_() } }
+
+public struct Link<L: View>: Prim { public init(destination: URL, @ViewBuilder label: () -> L) {} }
+extension Text { public func underline() -> Text { self } }
+public struct Menu<L: View, C: View>: Prim { public init(@ViewBuilder content: () -> C, @ViewBuilder label: () -> L) {} }
+extension View { public func photosPicker(isPresented: Binding<Bool>, selection: Binding<[PhotosPickerItem]>, maxSelectionCount: Int?, matching: PHPickerFilter?) -> some View { V_() } }
+public struct Label: Prim { public init(_ t: String, systemImage: String) {} }
+@MainActor public protocol UINavigationControllerDelegate: AnyObject {}
+@MainActor public protocol UIImagePickerControllerDelegate: AnyObject {}
+@MainActor public class UIImagePickerController: UIViewController {
+  public enum SourceType { case camera, photoLibrary }
+  public struct InfoKey: Hashable { public static let originalImage = InfoKey() }
+  public static func isSourceTypeAvailable(_ t: SourceType) -> Bool { true }
+  public override init() {}
+  public var sourceType: SourceType = .camera
+  public weak var delegate: (UIImagePickerControllerDelegate & UINavigationControllerDelegate)?
+}
+public enum AVMediaType { case video }
+public class AVCaptureDevice { public static func requestAccess(for: AVMediaType) async -> Bool { true } }
+@MainActor public struct RepContext<R: UIViewControllerRepresentable> { public var coordinator: R.Coordinator }
+@MainActor public protocol UIViewControllerRepresentable: View where Body == Never {
+  associatedtype VC; associatedtype Coordinator; typealias Context = RepContext<Self>
+  func makeCoordinator() -> Coordinator; func makeUIViewController(context: Context) -> VC; func updateUIViewController(_ c: VC, context: Context)
+}
+extension UIViewControllerRepresentable { public var body: Never { fatalError() } }
+extension Font.Weight { public static var ultraLight: Font.Weight { .light } }
+extension UIColor { public func setFill() {} }
+extension UIImage { public convenience init?(data: Data) { self.init(contentsOfFile: "") } }
+@MainActor public class UIPasteboard { public static let general = UIPasteboard(); public var image: UIImage? }
+public enum TransitionPhase: Equatable { case willAppear, identity, didDisappear; public var isIdentity: Bool { self == .identity }; public var value: Double { 0 } }
+@MainActor public protocol Transition { associatedtype Body: View; typealias Content = PlaceholderContentView<Self>; @ViewBuilder func body(content: Content, phase: TransitionPhase) -> Body }
+public struct PlaceholderContentView<V>: View { public typealias Body = Never; public var body: Never { fatalError() } }
+extension View { public func transition<T: Transition>(_ t: T) -> some View { V_() } }
+public protocol Animatable { associatedtype AnimatableData; var animatableData: AnimatableData { get set } }
+@MainActor public protocol ViewModifier { associatedtype Body: View; typealias Content = _ViewModifier_Content<Self>; @ViewBuilder func body(content: Content) -> Body }
+public struct _ViewModifier_Content<M>: View { public typealias Body = Never; public var body: Never { fatalError() } }
+extension View { public func modifier<M: ViewModifier>(_ m: M) -> some View { V_() } }
+extension ObservableObject { public nonisolated var objectWillChange: ObservableObjectPublisher { .init() } }
+public struct Path { public init() {}; public init(_ r: CGRect) {} }
+extension Shape { public var body: some View { V_() } }
+// ---------- добавлено: холст для ретро-даты
+public enum CGColorSpaceModel { case rgb, monochrome, cmyk }
+extension CGColorSpace { public var model: CGColorSpaceModel { .rgb }; public var supportsOutput: Bool { true } }
+extension CGImage { public var colorSpace: CGColorSpace? { nil } }
+public enum CGImageAlphaInfo: UInt32 { case none, premultipliedLast, premultipliedFirst, last, first, noneSkipLast, noneSkipFirst, alphaOnly }
+extension CGContext {
+  public convenience init?(data: UnsafeMutableRawPointer?, width: Int, height: Int, bitsPerComponent: Int, bytesPerRow: Int, space: CGColorSpace, bitmapInfo: UInt32) { self.init() }
+  public func makeImage() -> CGImage? { nil }
+  // р8: пиксели холста — ролик копирует неподвижное строками памяти
+  public var data: UnsafeMutableRawPointer? { nil }; public var width: Int { 0 }; public var height: Int { 0 }; public var bytesPerRow: Int { 0 }
+  public var bitsPerPixel: Int { 32 }; public var bitmapInfo: CGBitmapInfo { CGBitmapInfo(rawValue: 0) }
+}
+// галерея
+public let kCGImagePropertyPixelWidth = "w", kCGImagePropertyPixelHeight = "h", kCGImagePropertyOrientation = "o"
+extension UIApplication { public nonisolated static let didEnterBackgroundNotification = Notification.Name("b"), didBecomeActiveNotification = Notification.Name("a"), willTerminateNotification = Notification.Name("t") }
+extension UIPasteboard { public func setData(_ data: Data, forPasteboardType pasteboardType: String) {} }
+// ---------- App/Scene: снег на видеокарте, размеры ломтиков
+extension AnyTransition { public static let identity = AnyTransition() }
+extension Transaction { public var animation: Animation? { get { nil } set {} }; public var disablesAnimations: Bool { get { false } set {} } }
+@discardableResult public func withTransaction<R>(_ t: Transaction, _ b: () throws -> R) rethrows -> R { try b() }
+extension View { public func transaction(_ transform: @escaping (inout Transaction) -> Void) -> some View { V_() } }
+public struct CAMediaTimingFunctionName { public static let easeInEaseOut = CAMediaTimingFunctionName() }
+public class CAMediaTimingFunction { public init(name: CAMediaTimingFunctionName) {} }
+public class CAAnimation: NSObject { public var duration: CFTimeInterval = 0, timeOffset: CFTimeInterval = 0, beginTime: CFTimeInterval = 0; public var autoreverses = false, isRemovedOnCompletion = true; public var repeatCount: Float = 0; public var timingFunction: CAMediaTimingFunction? }
+public class CABasicAnimation: CAAnimation { public convenience init(keyPath: String?) { self.init() }; public var fromValue: Any?, toValue: Any? }
+public class CAKeyframeAnimation: CAAnimation { public convenience init(keyPath: String?) { self.init() }; public var values: [Any]? }
+extension CAAnimation { public var preferredFrameRateRange: CAFrameRateRange { get { CAFrameRateRange(minimum: 0, maximum: 0, preferred: 0) } set {} } }
+public struct CATransform3D {}
+public func CATransform3DMakeRotation(_ a: CGFloat, _ x: CGFloat, _ y: CGFloat, _ z: CGFloat) -> CATransform3D { CATransform3D() }
+extension CALayer { public var transform: CATransform3D { get { CATransform3D() } set {} }; public var anchorPoint: CGPoint { get { .zero } set {} }; public func removeAnimation(forKey k: String) {} }
+public class CATransaction { public class func begin() {}; public class func commit() {}; public class func setDisableActions(_ f: Bool) {} }
+public class CALayer: NSObject { public override init() {}; public var frame: CGRect = .zero, bounds: CGRect = .zero; public var position: CGPoint = .zero; public var contents: Any?; public var contentsScale: CGFloat = 1; public var opacity: Float = 1; public var beginTime: CFTimeInterval = 0
+  public func addSublayer(_ l: CALayer) {}; public func removeFromSuperlayer() {}; public func add(_ a: CAAnimation, forKey: String?) {} }
+public struct CAEmitterLayerEmitterShape { public static let line = CAEmitterLayerEmitterShape() }
+public class CAEmitterLayer: CALayer { public var emitterCells: [CAEmitterCell]?; public var emitterPosition: CGPoint = .zero; public var emitterSize: CGSize = .zero; public var emitterShape = CAEmitterLayerEmitterShape.line }
+public class CAEmitterCell: NSObject { public override init() {}; public var contents: Any?; public var contentsScale: CGFloat = 1; public var color: CGColor?; public var birthRate: Float = 0, lifetime: Float = 0; public var velocity: CGFloat = 0, scale: CGFloat = 1, spin: CGFloat = 0, emissionLongitude: CGFloat = 0 }
+@MainActor open class UIView: NSObject { public init(frame: CGRect) {}; public func drawHierarchy(in r: CGRect, afterScreenUpdates: Bool) -> Bool { true }; public var bounds: CGRect = .zero; public var layer: CALayer { CALayer() }; public var isUserInteractionEnabled = true; public func setNeedsLayout() {}; open func layoutSubviews() {}; open func didMoveToWindow() {} }
+@MainActor public struct UIViewRepresentableContext<R: UIViewRepresentable> { public var coordinator: R.Coordinator }
+@MainActor @preconcurrency public protocol UIViewRepresentable: View where Body == Never {
+  associatedtype UIViewType: UIView; associatedtype Coordinator = Void; typealias Context = UIViewRepresentableContext<Self>
+  func makeUIView(context: Context) -> UIViewType; func updateUIView(_ v: UIViewType, context: Context); static func dismantleUIView(_ v: UIViewType, coordinator: Coordinator)
+}
+extension UIViewRepresentable { public var body: Never { fatalError() }; public static func dismantleUIView(_ v: UIViewType, coordinator: Coordinator) {} }
+extension CGContext { public func beginTransparencyLayer(auxiliaryInfo: CFDictionary?) {} }
+extension Text { public func monospacedDigit() -> Text { self } }
+extension CGGradientDrawingOptions { public static let drawsAfterEndLocation = CGGradientDrawingOptions(rawValue: 2) }
+public class NSShadow: NSObject { public override init() {}; public var shadowColor: Any?; public var shadowBlurRadius: CGFloat = 0; public var shadowOffset: CGSize = .zero }
+extension View { public func blur(radius: CGFloat, opaque: Bool = false) -> some View { V_() } }
+// проверяющий r6: насыщенность и отступы окна (есть в настоящих SwiftUI/UIKit)
+extension View { public func saturation(_ a: Double) -> some View { V_() } }
+public struct UIEdgeInsets_ { public var top: CGFloat = 0, left: CGFloat = 0, bottom: CGFloat = 0, right: CGFloat = 0; public init() {} }
+extension NSAttributedString.Key { public static let shadow = NSAttributedString.Key(rawValue: "s") }
+public protocol KeyframeTrackContent<Value> { associatedtype Value }
+public struct LinearKeyframe<V>: KeyframeTrackContent { public typealias Value = V; public init(_ to: V, duration: TimeInterval) {} }
+public struct CubicKeyframe<V>: KeyframeTrackContent { public typealias Value = V; public init(_ to: V, duration: TimeInterval) {} }
+@resultBuilder public struct KeyframeTrackContentBuilder<V> { public static func buildExpression<K: KeyframeTrackContent>(_ k: K) -> K where K.Value == V { k }; public static func buildBlock<each K: KeyframeTrackContent>(_ k: repeat each K) -> LinearKeyframe<V> { fatalError() } }
+extension View { public func keyframeAnimator<V, T: Equatable, K: KeyframeTrackContent, C: View>(initialValue: V, trigger: T, @ViewBuilder content: @escaping (PlaceholderContentView<Self>, V) -> C, @KeyframeTrackContentBuilder<V> keyframes: @escaping (V) -> K) -> some View where K.Value == V { V_() } }
+extension View { public func phaseAnimator<P: Equatable, C: View, T: Equatable>(_ phases: some Sequence<P>, trigger: T, @ViewBuilder content: @escaping (PlaceholderContentView<Self>, P) -> C, animation: @escaping (P) -> Animation? = { _ in nil }) -> some View { V_() }
+  public func transaction<V: Equatable>(value: V, _ transform: @escaping (inout Transaction) -> Void) -> some View { V_() } }
+@MainActor extension UIApplication { public var isIdleTimerDisabled: Bool { get { false } set {} } }
+public final class NSMapTable<K: AnyObject, O: AnyObject>: NSObject { public class func strongToWeakObjects() -> NSMapTable<K, O> { fatalError() }; public func object(forKey: K?) -> O? { nil }; public func setObject(_ o: O?, forKey: K?) {}; public func removeObject(forKey: K?) {}; public func keyEnumerator() -> NSEnumerator { fatalError() } }
+public protocol EnvironmentKey { associatedtype Value; static var defaultValue: Value { get } }
+extension EnvironmentValues { public subscript<K: EnvironmentKey>(_ k: K.Type) -> K.Value { get { K.defaultValue } set {} } }
+public struct ScrollBounceBehavior { public static let basedOnSize = ScrollBounceBehavior(), always = ScrollBounceBehavior() }
+public class UITouch: NSObject {}
+public class UIEvent: NSObject {}
+@MainActor public protocol UIGestureRecognizerDelegate: AnyObject { func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool }
+@MainActor open class UIGestureRecognizer: NSObject { public enum State { case possible, failed }; public init(target: Any?, action: Selector?) {}; public var state: State = .possible; public var view: UIView? { nil }; public weak var delegate: UIGestureRecognizerDelegate?
+  public var cancelsTouchesInView = true, delaysTouchesBegan = false, delaysTouchesEnded = true; open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {}; open func canPrevent(_ other: UIGestureRecognizer) -> Bool { true }; open func canBePrevented(by other: UIGestureRecognizer) -> Bool { true } }
+extension UIView { public var window: UIWindow? { nil }; public func removeGestureRecognizer(_ g: UIGestureRecognizer) {} }
+extension UIWindow { public var bounds: CGRect { .zero }; public func drawHierarchy(in r: CGRect, afterScreenUpdates: Bool) -> Bool { true }; public var gestureRecognizers: [UIGestureRecognizer]? { nil }; public func addGestureRecognizer(_ g: UIGestureRecognizer) {}; public func removeGestureRecognizer(_ g: UIGestureRecognizer) {} }
+extension EnvironmentValues { public var accessibilityVoiceOverEnabled: Bool { false }; public var accessibilityReduceTransparency: Bool { false } }
+extension View { public func animation<V: View>(_ a: Animation?, @ViewBuilder body: (PlaceholderContentView<Self>) -> V) -> some View { V_() } }
+extension UIColor { public convenience init(_ c: Color) { self.init(white: 0, alpha: 0) } }
+extension UIViewController { public var view: UIView! { nil } }
+extension LinearGradient { public init(stops: [Gradient.Stop], startPoint: UnitPoint, endPoint: UnitPoint) { self.init(colors: [], startPoint: startPoint, endPoint: endPoint) } }
+extension UnitPoint { public static let topLeading = UnitPoint.top, topTrailing = UnitPoint.top, bottomLeading = UnitPoint.top, bottomTrailing = UnitPoint.top }   // проверяющий r6: + остальные углы
+// ---------- B: ёлка с друзьями — связь, шторка, комната
+public let NSUserActivityTypeBrowsingWeb = "NSUserActivityTypeBrowsingWeb"
+public class NSUserActivity: NSObject { public var webpageURL: URL? { nil } }
+extension View { public func onOpenURL(perform: @escaping (URL) -> Void) -> some View { V_() }; public func onContinueUserActivity(_ t: String, perform: @escaping (NSUserActivity) -> Void) -> some View { V_() } }
+public class CIFilter { public init?(name: String) {}; public func setValue(_ v: Any?, forKey: String) {}; public var outputImage: CIImage? { nil } }
+extension CIImage { public var extent: CGRect { .zero }; public func transformed(by: CGAffineTransform) -> CIImage { self } }
+extension CGAffineTransform { public init(scaleX: CGFloat, y: CGFloat) { self.init() } }
+public enum InterpB { case none }
+extension Image { public func interpolation(_ i: InterpB) -> Image { self } }
+extension Font { public struct Width: Sendable { public static let condensed = Width(), compressed = Width(), standard = Width() }; public func width(_ w: Width) -> Font { self } }
+extension UIPasteboard { public var string: String? { get { nil } set {} } }
+extension View { public func autocorrectionDisabled(_ d: Bool = true) -> some View { V_() }; public func scrollDismissesKeyboard(_ m: ScrollDismissesKeyboardModeB) -> some View { V_() } }
+public struct ScrollDismissesKeyboardModeB { public static let immediately = ScrollDismissesKeyboardModeB(), interactively = ScrollDismissesKeyboardModeB() }
+public struct LazyHGrid<C: View>: Prim { public init(rows: [GridItem], alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> C) {} }
+// ---------- C: ёлка с друзьями — украшение, финал, ролик
+public func UIGraphicsPushContext(_ c: CGContext) {}
+public func UIGraphicsPopContext() {}
+extension UIBezierPath { public func fill() {} }
+public struct CGBitmapInfo: OptionSet, Sendable { public var rawValue: UInt32; public init(rawValue: UInt32) { self.rawValue = rawValue }; public static let byteOrder32Little = CGBitmapInfo(rawValue: 8192) }
+public class CVPixelBufferPool {}
+public class CVPixelBuffer {}
+public typealias CVReturn = Int32
+public let kCVReturnSuccess: CVReturn = 0
+public struct CVPixelBufferLockFlags: OptionSet, Sendable { public var rawValue: UInt64; public init(rawValue: UInt64) { self.rawValue = rawValue } }
+public let kCVPixelBufferPixelFormatTypeKey: CFString = "p", kCVPixelBufferWidthKey: CFString = "w", kCVPixelBufferHeightKey: CFString = "h", kCVPixelBufferCGBitmapContextCompatibilityKey: CFString = "c"
+public let kCVPixelFormatType_32BGRA: UInt32 = 0x42475241
+public func CVPixelBufferPoolCreatePixelBuffer(_ a: CFAllocator?, _ p: CVPixelBufferPool, _ out: UnsafeMutablePointer<CVPixelBuffer?>) -> CVReturn { 0 }
+public typealias CFAllocator = NSObject
+@discardableResult public func CVPixelBufferLockBaseAddress(_ b: CVPixelBuffer, _ f: CVPixelBufferLockFlags) -> CVReturn { 0 }
+@discardableResult public func CVPixelBufferUnlockBaseAddress(_ b: CVPixelBuffer, _ f: CVPixelBufferLockFlags) -> CVReturn { 0 }
+public func CVPixelBufferGetBaseAddress(_ b: CVPixelBuffer) -> UnsafeMutableRawPointer? { nil }
+public func CVPixelBufferGetBytesPerRow(_ b: CVPixelBuffer) -> Int { 0 }
+public typealias CMTimeValue = Int64
+public typealias CMTimeScale = Int32
+public struct CMTime: Sendable { public init(value: CMTimeValue, timescale: CMTimeScale) {}; public static let zero = CMTime(value: 0, timescale: 1) }
+public struct AVFileType: Sendable { public static let mp4 = AVFileType() }
+public struct AVVideoCodecType: Sendable { public static let h264 = AVVideoCodecType() }
+public let AVVideoCodecKey = "a", AVVideoWidthKey = "b", AVVideoHeightKey = "c", AVVideoCompressionPropertiesKey = "d", AVVideoAverageBitRateKey = "e", AVVideoProfileLevelKey = "f", AVVideoExpectedSourceFrameRateKey = "g", AVVideoMaxKeyFrameIntervalKey = "h", AVVideoProfileLevelH264HighAutoLevel = "i"
+public class AVAssetWriterInput { public init(mediaType: AVMediaType, outputSettings: [String: Any]?) {}; public var expectsMediaDataInRealTime = false; public var isReadyForMoreMediaData: Bool { true }; public func markAsFinished() {} }
+public class AVAssetWriterInputPixelBufferAdaptor { public init(assetWriterInput: AVAssetWriterInput, sourcePixelBufferAttributes: [String: Any]?) {}; public var pixelBufferPool: CVPixelBufferPool? { nil }; public func append(_ b: CVPixelBuffer, withPresentationTime: CMTime) -> Bool { true } }
+public class AVAssetWriter { public enum Status { case unknown, writing, completed, failed, cancelled }; public init(outputURL: URL, fileType: AVFileType) throws {}; public var status: Status { .unknown }
+  public func canAdd(_ i: AVAssetWriterInput) -> Bool { true }; public func add(_ i: AVAssetWriterInput) {}; public func startWriting() -> Bool { true }; public func startSession(atSourceTime: CMTime) {}; public func cancelWriting() {}; public func finishWriting(completionHandler: @escaping @Sendable () -> Void) {} }
+public class PHAssetChangeRequest { public class func creationRequestForAssetFromVideo(atFileURL: URL) -> PHAssetChangeRequest? { nil } }
+extension View { public func layoutPriority(_ v: Double) -> some View { V_() } }
+extension CGInterpolationQuality { public static var none: CGInterpolationQuality { .low } }
+// ---------- снег по кнопкам-снежинкам (App/Snow): маска со сквозным контуром ёлки, разброс снежинок
+public enum CGPathFillRule { case winding, evenOdd }
+extension CGContext { public func fillPath(using rule: CGPathFillRule) {}; public func beginPath() {}; public func replacePathWithStrokedPath() {}; public func clip(using rule: CGPathFillRule = .winding) {} }
+extension CALayer { public var mask: CALayer? { get { nil } set {} } }
+extension CAEmitterCell { public var velocityRange: CGFloat { get { 0 } set {} }; public var scaleRange: CGFloat { get { 0 } set {} }; public var alphaRange: Float { get { 0 } set {} }; public var emissionRange: CGFloat { get { 0 } set {} }; public var spinRange: CGFloat { get { 0 } set {} } }
+// 24.12: MediaSend — WhatsApp «открыть в» и окно Сообщений и модуль MessageUI (ниже)
+@MainActor public class UIDocumentInteractionController: NSObject { public init(url: URL) {}; public var uti: String?; public func presentOpenInMenu(from rect: CGRect, in view: UIView, animated: Bool) -> Bool { false } }
+extension UIViewController { public func dismiss(animated: Bool, completion: (() -> Void)? = nil) {} }
+public enum MessageComposeResult: Int { case cancelled, sent, failed }
+public protocol MFMessageComposeViewControllerDelegate: NSObjectProtocol { func messageComposeViewController(_ controller: MFMessageComposeViewController, didFinishWith result: MessageComposeResult) }
+@MainActor public class MFMessageComposeViewController: UIViewController { public override init() {}; public class func canSendText() -> Bool { false }; public class func canSendAttachments() -> Bool { false }; public weak var messageComposeDelegate: MFMessageComposeViewControllerDelegate?; public var body: String?; public func addAttachmentURL(_ url: URL, withAlternateFilename name: String?) -> Bool { false } }
+extension CAEmitterLayer { public var seed: UInt32 { get { 0 } set {} } }

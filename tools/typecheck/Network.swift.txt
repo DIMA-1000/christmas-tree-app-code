@@ -1,0 +1,14 @@
+// Заглушка Network для проверки типов без Mac (App/Friends/Net/FriendsOnline.swift)
+@_exported import Stub
+import Dispatch
+public struct NWPath: Sendable {
+    public enum Status: Sendable { case satisfied, unsatisfied, requiresConnection }
+    public let status: Status
+}
+public final class NWPathMonitor: @unchecked Sendable {
+    public init() {}
+    public var pathUpdateHandler: (@Sendable (NWPath) -> Void)?
+    public var currentPath: NWPath { NWPath(status: .unsatisfied) }
+    public func start(queue: DispatchQueue) {}
+    public func cancel() {}
+}

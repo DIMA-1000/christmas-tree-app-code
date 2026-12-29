@@ -1,0 +1,8 @@
+// Заглушка Security для проверки типов без Mac
+@_exported import Stub
+public let kSecClass: CFString = "", kSecClassGenericPassword = kSecClass, kSecAttrService = kSecClass, kSecAttrAccount = kSecClass, kSecReturnData = kSecClass, kSecMatchLimit = kSecClass, kSecMatchLimitOne = kSecClass, kSecValueData = kSecClass, kSecAttrAccessible = kSecClass, kSecAttrAccessibleAfterFirstUnlock = kSecClass
+public typealias CFTypeRef = AnyObject
+public let errSecSuccess: Int32 = 0
+public func SecItemCopyMatching(_ q: CFDictionary, _ r: UnsafeMutablePointer<CFTypeRef?>?) -> Int32 { 0 }
+@discardableResult public func SecItemDelete(_ q: CFDictionary) -> Int32 { 0 }
+@discardableResult public func SecItemAdd(_ q: CFDictionary, _ r: UnsafeMutablePointer<CFTypeRef?>?) -> Int32 { 0 }

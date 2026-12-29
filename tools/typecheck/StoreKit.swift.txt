@@ -1,0 +1,32 @@
+// Заглушка StoreKit 2 для проверки типов без Mac
+import Foundation
+public enum VerificationResult<T> { case unverified(T, Error), verified(T) }
+extension VerificationResult: Sendable where T: Sendable {}
+extension VerificationResult { public var jwsRepresentation: String { "" } }
+public enum StoreKitError: Error { case userCancelled, unknown }
+public enum AppStore {
+  public static func sync() async throws {}
+  public struct Environment: Equatable, Sendable { public let rawValue: String; public static let production = Environment(rawValue: "Production"), sandbox = Environment(rawValue: "Sandbox"), xcode = Environment(rawValue: "Xcode") }
+}
+public struct AppTransaction: Sendable {
+  public let originalAppVersion: String, appVersion: String, environment: AppStore.Environment, bundleID: String
+  public static var shared: VerificationResult<AppTransaction> { get async throws { fatalError() } }
+}
+public struct Transaction: Sendable {
+  public let id: UInt64, productID: String, purchaseDate: Date, originalPurchaseDate: Date, revocationDate: Date?, signedDate: Date
+  public let environment: AppStore.Environment
+  public func finish() async {}
+  public static func latest(for: String) async -> VerificationResult<Transaction>? { nil }
+  public static var currentEntitlements: AsyncStream<VerificationResult<Transaction>> { fatalError() }
+  public static var updates: AsyncStream<VerificationResult<Transaction>> { fatalError() }
+}
+public struct Product: Sendable {
+  public let id: String, displayPrice: String, price: Decimal
+  public enum PurchaseResult { case success(VerificationResult<Transaction>), userCancelled, pending }
+  public static func products(for ids: some Collection<String>) async throws -> [Product] { [] }
+  @MainActor public func purchase() async throws -> PurchaseResult { .pending }
+}
+public struct Storefront: Sendable {
+  public let countryCode: String, id: String
+  public static var current: Storefront? { get async { nil } }
+}

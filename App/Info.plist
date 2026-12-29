@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleAllowMixedLocalizations</key><true/>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleDisplayName</key><string>Decorate</string>
+	<key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleName</key><string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key><string>$(PRODUCT_BUNDLE_IDENTIFIER).tree</string>
+			<key>CFBundleURLSchemes</key><array><string>christmas-tree</string></array>
+		</dict>
+		<dict>
+			<key>CFBundleURLName</key><string>$(PRODUCT_BUNDLE_IDENTIFIER).kakao</string>
+			<key>CFBundleURLSchemes</key><array><string>$(KAKAO_CALLBACK_SCHEME)</string></array>
+		</dict>
+	</array>
+	<key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key><false/>
+	<key>KakaoAppKey</key><string>$(KAKAO_APP_KEY)</string>
+	<key>FriendsBackendHost</key><string>$(FRIENDS_BACKEND_HOST)</string>
+	<key>LineLIFFID</key><string>$(LINE_LIFF_ID)</string>
+	<key>LineShareAPIBase</key><string>$(LINE_SHARE_API_BASE)</string>
+	<key>ShareProofURL</key><string>$(SHARE_PROOF_URL)</string>
+	<key>AppStoreURL</key><string>$(APP_STORE_URL)</string>
+	<key>SupportEmail</key><string>$(SUPPORT_EMAIL)</string>
+	<key>TermsURL</key><string>$(TERMS_URL)</string>
+	<key>PrivacyBaseURL</key><string>$(PRIVACY_BASE_URL)</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array><string>line</string><string>kakaolink</string><string>kakaokompassauth</string><string>kakaotalk</string><string>whatsapp</string><string>instagram</string><string>snssdk1233</string><string>tiktok</string><string>fb</string><string>fb-messenger</string></array>
+	<key>CADisableMinimumFrameDurationOnPhone</key><true/>
+	<key>LSRequiresIPhoneOS</key><true/>
+	<key>NSCameraUsageDescription</key><string>To take a photo and add it to the gallery in the app.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key><string>To save your trees, stickers and pictures from the app to Photos.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict>
+	<key>UILaunchScreen</key><dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array><string>UIInterfaceOrientationPortrait</string></array>
+	<key>UIRequiresFullScreen</key><true/>
+	<key>UIStatusBarStyle</key><string>UIStatusBarStyleLightContent</string>
+	<key>UIViewControllerBasedStatusBarAppearance</key><false/>
+	<key>UIUserInterfaceStyle</key><string>Light</string>
+</dict>
+</plist>
